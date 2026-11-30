@@ -35,8 +35,8 @@
 
 package io.github.qishr.cascara.lang.yaml.processor;
 
+import io.github.qishr.cascara.common.color.Ansi16Color;
 import io.github.qishr.cascara.common.lang.processor.PullParser;
-import io.github.qishr.cascara.lang.yaml.internal.TermUtils;
 import io.github.qishr.cascara.lang.yaml.diagnostic.YamlParserException;
 import io.github.qishr.cascara.lang.yaml.internal.AbstractYamlParser;
 import io.github.qishr.cascara.lang.yaml.streaming.YamlStreamingEvent;
@@ -176,9 +176,9 @@ public class YamlPullParser extends AbstractYamlParser<YamlPullParser> implement
         if (isReportingTrace()) {
             StringBuilder sb = new StringBuilder();
             if (prefix != null) {
-                sb.append(TermUtils.ANSI_CYAN);
+                sb.append(Ansi16Color.CYAN.background());
                 sb.append(prefix);
-                sb.append(TermUtils.ANSI_RESET);
+                sb.append(Ansi16Color.RESET.background());
                 sb.append(": ");
             }
             if (event == null) {
@@ -188,9 +188,9 @@ public class YamlPullParser extends AbstractYamlParser<YamlPullParser> implement
                 String content = event.getContent();
                 if (content != null && !content.isEmpty()) {
                     sb.append("(");
-                    sb.append(TermUtils.ANSI_WHITE);
+                    sb.append(Ansi16Color.WHITE.background());
                     sb.append(content);
-                    sb.append(TermUtils.ANSI_RESET);
+                    sb.append(Ansi16Color.RESET.background());
                     sb.append(")");
                 }
                 String anchor = event.getAnchor();
@@ -200,18 +200,18 @@ public class YamlPullParser extends AbstractYamlParser<YamlPullParser> implement
                     sb.append(" {");
                     if (anchor != null && !anchor.isEmpty()) {
                         sb.append("a=");
-                        sb.append(TermUtils.ANSI_WHITE);
+                        sb.append(Ansi16Color.WHITE.background());
                         sb.append(anchor);
-                        sb.append(TermUtils.ANSI_RESET);
+                        sb.append(Ansi16Color.RESET.background());
                     }
                     if (tag != null && !tag.isEmpty()) {
                         if (anchor != null && !anchor.isEmpty()) {
                             sb.append(", ");
                         }
                         sb.append("t=");
-                        sb.append(TermUtils.ANSI_WHITE);
+                        sb.append(Ansi16Color.WHITE.background());
                         sb.append(tag);
-                        sb.append(TermUtils.ANSI_RESET);
+                        sb.append(Ansi16Color.RESET.background());
                     }
                     sb.append("}");
                 }

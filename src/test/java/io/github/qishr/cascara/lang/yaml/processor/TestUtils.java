@@ -11,8 +11,9 @@ import java.util.List;
 import org.junit.jupiter.api.AssertionFailureBuilder;
 
 import io.github.qishr.cascara.common.annotation.Nullable;
-import io.github.qishr.cascara.common.data.TextualTable;
-import io.github.qishr.cascara.common.util.StringUtils;
+import io.github.qishr.cascara.common.color.Ansi16Color;
+import io.github.qishr.cascara.common.text.TextualTable;
+import io.github.qishr.cascara.common.text.StringUtils;
 import io.github.qishr.cascara.lang.yaml.ast.YamlMap;
 import io.github.qishr.cascara.lang.yaml.ast.YamlNode;
 import io.github.qishr.cascara.lang.yaml.ast.YamlScalar;
@@ -22,9 +23,6 @@ import io.github.qishr.cascara.lang.yaml.token.YamlToken;
 import io.github.qishr.cascara.lang.yaml.token.YamlTokenType;
 
 public class TestUtils {
-
-    private static final String ANSI_WHITE = "\u001B[37m";
-
     public static void assertEquals(String expected, String actual) {
         if (expected == actual) return;
         if (expected == null || !expected.equals(actual)) {
@@ -59,7 +57,7 @@ public class TestUtils {
         TextualTable table = new TextualTable()
             .setStyle(TextualTable.Style.ROUNDED)
             .setMaxColumnWidth(maxColumnWidth)
-            .setBorderColor(ANSI_WHITE)
+            .setBorderColor(Ansi16Color.MAGENTA)
             .addColumn("#")
             .addColumn("Token")
             .addColumn("Location")

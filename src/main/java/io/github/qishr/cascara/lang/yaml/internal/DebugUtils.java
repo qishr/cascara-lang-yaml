@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.qishr.cascara.common.annotation.Nullable;
-import io.github.qishr.cascara.common.util.StringUtils;
+import io.github.qishr.cascara.common.text.StringUtils;
 
 public class DebugUtils {
     public static String debugStringBuilder(StringBuilder sb, int lines) {

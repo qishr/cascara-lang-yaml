@@ -37,8 +37,9 @@ package io.github.qishr.cascara.lang.yaml.internal;
 import java.io.InputStream;
 import java.io.Reader;
 
+import io.github.qishr.cascara.common.color.Ansi16Color;
 import io.github.qishr.cascara.common.diagnostic.report.Reporter;
-import io.github.qishr.cascara.common.util.StringUtils;
+import io.github.qishr.cascara.common.text.StringUtils;
 import io.github.qishr.cascara.lang.yaml.processor.YamlTokenizer;
 import io.github.qishr.cascara.lang.yaml.token.YamlToken;
 import io.github.qishr.cascara.lang.yaml.token.YamlTokenType;
@@ -293,10 +294,6 @@ public class OnDemandTokenBuffer implements TokenBuffer {
     // Diagnostics
     //
 
-    private static final String ANSI_RESET = "\u001B[0m";
-    private static final String ANSI_BLUE  = "\u001B[34m";
-    private static final String ANSI_WHITE = "\u001B[37m";
-
     @Override
     public String upcomingTokens() {
         synchronized (lock) {
@@ -309,7 +306,9 @@ public class OnDemandTokenBuffer implements TokenBuffer {
 
                 YamlToken t = ring[physicalIndex(i)];
                 if (t == null) continue;
-                sb.append(ANSI_BLUE).append(t.getType()).append(ANSI_RESET);
+                sb.append(Ansi16Color.BLUE.foreground())
+                    .append(t.getType())
+                    .append(Ansi16Color.RESET.foreground());
 
                 if (t.getType() == YamlTokenType.SCALAR ||
                     t.getType() == YamlTokenType.ANCHOR ||
@@ -318,7 +317,7 @@ public class OnDemandTokenBuffer implements TokenBuffer {
                     t.getType() == YamlTokenType.DIRECTIVE) {
 
                     String lex = StringUtils.debugString(t.getContent());
-                    sb.append("(").append(ANSI_WHITE);
+                    sb.append("(").append(Ansi16Color.WHITE.foreground());
 
                     if (lex.length() <= MAX_DEBUG_STRING_LENGTH) {
                         sb.append(lex);
@@ -327,7 +326,7 @@ public class OnDemandTokenBuffer implements TokenBuffer {
                         .append(StringUtils.ELLIPSIS);
                     }
 
-                    sb.append(ANSI_RESET).append(")");
+                    sb.append(Ansi16Color.RESET.foreground()).append(")");
                 }
             }
 

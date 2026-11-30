@@ -42,6 +42,7 @@ import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.qishr.cascara.common.color.Ansi16Color;
 import io.github.qishr.cascara.common.diagnostic.Diagnostic.Level;
 import io.github.qishr.cascara.common.diagnostic.report.Reporter;
 import io.github.qishr.cascara.common.i18n.LocalizableMessage;
@@ -54,8 +55,7 @@ import io.github.qishr.cascara.common.lang.processor.AstParser;
 import io.github.qishr.cascara.common.type.PrimitiveType;
 import io.github.qishr.cascara.common.type.TypeReference;
 import io.github.qishr.cascara.common.util.ContentType;
-import io.github.qishr.cascara.common.util.StringUtils;
-import io.github.qishr.cascara.lang.yaml.internal.TermUtils;
+import io.github.qishr.cascara.common.text.StringUtils;
 import io.github.qishr.cascara.lang.yaml.ast.YamlMapEntry;
 import io.github.qishr.cascara.lang.yaml.ast.YamlAlias;
 import io.github.qishr.cascara.lang.yaml.ast.YamlComment;
@@ -1109,7 +1109,8 @@ public class YamlSerializer extends AbstractSerializer<YamlSerializer,YamlNode,Y
         if (node instanceof YamlScalar scalar) {
             if (node.getStartLine() > 0) {
                 return node.getClass().getSimpleName() + " (" +
-                TermUtils.ANSI_WHITE + scalar.asString() + TermUtils.ANSI_GREEN +
+                Ansi16Color.WHITE.background() + scalar.asString() +
+                Ansi16Color.GREEN.background() +
                 ") at " + node.getStartLine() + ":" + node.getStartColumn();
             } else {
                 return node.getClass().getSimpleName();
@@ -1131,7 +1132,8 @@ public class YamlSerializer extends AbstractSerializer<YamlSerializer,YamlNode,Y
         char first = message.charAt(0);
         String output;
         if (first == '>' || first == '<') {
-            output = first + TermUtils.ANSI_YELLOW + message.substring(1) + TermUtils.ANSI_RESET;
+            output = first + Ansi16Color.YELLOW.background() +
+            message.substring(1) + Ansi16Color.RESET.background();
         } else {
             output = message;
         }

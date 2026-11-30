@@ -139,34 +139,6 @@ public class YamlSequence
         return null;
     }
 
-    public String getString(int i) {
-        if (getScalar(i) instanceof YamlScalar scalar) {
-            return scalar.asString();
-        }
-        return null;
-    }
-
-    public int getInteger(int i) {
-        if (getScalar(i) instanceof YamlScalar scalar) {
-            return scalar.asInteger();
-        }
-        return 0;
-    }
-
-    public Number getDouble(int i) {
-        if (getScalar(i) instanceof YamlScalar scalar) {
-            return scalar.asDouble();
-        }
-        return 0;
-    }
-
-    public boolean getBoolean(int i) {
-        if (getScalar(i) instanceof YamlScalar scalar) {
-            return scalar.asBoolean();
-        }
-        return false;
-    }
-
     //
     //
     //

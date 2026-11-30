@@ -266,46 +266,6 @@ public class YamlScalar extends YamlNode implements ScalarAstNode<YamlNode> {
 
     /// {@inheritDoc}
     @Override
-    public int asInteger() {
-        return asInteger(0);
-    }
-
-    /// {@inheritDoc}
-    @Override
-    public int asInteger(int defaultValue) {
-        Object v = getPrimitive();
-        try {
-            return Integer.parseInt(String.valueOf(v));
-        } catch (Exception e) {
-            return defaultValue;
-        }
-    }
-
-    /// {@inheritDoc}
-    @Override
-    public double asDouble() {
-        return asDouble(0.0);
-    }
-
-    /// {@inheritDoc}
-    @Override
-    public double asDouble(double defaultValue) {
-        Object v = getPrimitive();
-        try {
-            return Double.parseDouble(String.valueOf(v));
-        } catch (Exception e) {
-            return defaultValue;
-        }
-    }
-
-    /// {@inheritDoc}
-    @Override
-    public boolean asBoolean() {
-        return asBoolean(false);
-    }
-
-    /// {@inheritDoc}
-    @Override
     public boolean asBoolean(boolean defaultValue) {
         Object v = getPrimitive();
         if (v instanceof Boolean b) return b;

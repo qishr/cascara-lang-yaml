@@ -50,12 +50,12 @@ import io.github.qishr.cascara.common.i18n.Localizer;
 import io.github.qishr.cascara.common.diagnostic.message.GenericMessage;
 import io.github.qishr.cascara.common.lang.diagnostic.LangMessage;
 import io.github.qishr.cascara.common.annotation.Nullable;
+import io.github.qishr.cascara.common.color.Ansi16Color;
 import io.github.qishr.cascara.common.lang.processor.Processor;
 import io.github.qishr.cascara.common.lang.token.TokenCategory;
 import io.github.qishr.cascara.common.type.PrimitiveType;
 import io.github.qishr.cascara.common.util.Pair;
-import io.github.qishr.cascara.common.util.StringUtils;
-import io.github.qishr.cascara.lang.yaml.internal.TermUtils;
+import io.github.qishr.cascara.common.text.StringUtils;
 import io.github.qishr.cascara.lang.yaml.ast.YamlAlias;
 import io.github.qishr.cascara.lang.yaml.ast.YamlAnchor;
 import io.github.qishr.cascara.lang.yaml.ast.YamlCollection;
@@ -86,9 +86,6 @@ import io.github.qishr.cascara.lang.yaml.util.DirectiveType;
 
 public abstract class AbstractYamlParser<P extends Processor> extends AbstractYamlProcessor<P> {
     private static final int CIRCULAR_BUFFER_SIZE = 256;
-
-    private static final String ANSI_RESET = "\u001B[0m";
-    private static final String ANSI_YELLOW = "\u001B[33m";
 
     private YamlTokenizer tokenizer;
     protected TokenBuffer tokenBuffer;
@@ -607,7 +604,9 @@ public abstract class AbstractYamlParser<P extends Processor> extends AbstractYa
             {
 
                 // TODO: Does this work for everything?
-                trace(TermUtils.ANSI_MAGENTA + "next token is at parent column" + TermUtils.ANSI_RESET);
+                trace(Ansi16Color.MAGENTA.foreground() +
+                     "next token is at parent column" +
+                     Ansi16Color.RESET.foreground());
                 result = createNullScalar(parentCollection, isKey, nodeProperties);
 
             }
@@ -2251,14 +2250,14 @@ public abstract class AbstractYamlParser<P extends Processor> extends AbstractYa
         if (isReportingTrace()) {
             StringBuilder sb = new StringBuilder();
             sb.append("Attaching anchor ");
-            sb.append(TermUtils.ANSI_WHITE);
+            sb.append(Ansi16Color.WHITE.foreground());
             sb.append(anchorName);
-            sb.append(TermUtils.ANSI_RESET);
+            sb.append(Ansi16Color.RESET.foreground());
             if (node instanceof YamlScalar scalar) {
                 sb.append(" to YamlScalar ");
-                sb.append(TermUtils.ANSI_WHITE);
+                sb.append(Ansi16Color.WHITE.foreground());
                 sb.append(StringUtils.debugString(10, scalar.getContent()));
-                sb.append(TermUtils.ANSI_RESET);
+                sb.append(Ansi16Color.RESET.foreground());
             } else {
                 sb.append(" to ");
                 sb.append(node.getClass().getSimpleName());
@@ -2283,14 +2282,14 @@ public abstract class AbstractYamlParser<P extends Processor> extends AbstractYa
         if (isReportingTrace()) {
             StringBuilder sb = new StringBuilder();
             sb.append("Attaching tag ");
-            sb.append(TermUtils.ANSI_WHITE);
+            sb.append(Ansi16Color.WHITE.foreground());
             sb.append(tagContent);
-            sb.append(TermUtils.ANSI_RESET);
+            sb.append(Ansi16Color.RESET.foreground());
             if (node instanceof YamlScalar scalar) {
                 sb.append(" to YamlScalar ");
-                sb.append(TermUtils.ANSI_WHITE);
+                sb.append(Ansi16Color.WHITE.foreground());
                 sb.append(StringUtils.debugString(10, scalar.getContent()));
-                sb.append(TermUtils.ANSI_RESET);
+                sb.append(Ansi16Color.RESET.foreground());
             } else {
                 sb.append(" to ");
                 sb.append(node.getClass().getSimpleName());
@@ -2451,17 +2450,17 @@ public abstract class AbstractYamlParser<P extends Processor> extends AbstractYa
         if (properties.anchor != null) {
             trace(
                 prefix + ".anchor=" +
-                TermUtils.ANSI_WHITE +
+                Ansi16Color.WHITE.foreground() +
                 properties.anchor.getName() +
-                TermUtils.ANSI_RESET
+                Ansi16Color.RESET.foreground()
             );
         }
         if (properties.tag != null) {
             trace(
                 prefix + ".tag=" +
-                TermUtils.ANSI_WHITE +
+                Ansi16Color.WHITE.foreground() +
                 properties.tag.getRawValue() +
-                TermUtils.ANSI_RESET
+                Ansi16Color.RESET.foreground()
             );
         }
     }
@@ -2503,7 +2502,10 @@ public abstract class AbstractYamlParser<P extends Processor> extends AbstractYa
         String output;
 
         if (first == '>' || first == '<') {
-            output = first + ANSI_YELLOW + message.substring(1) + ANSI_RESET;
+            output = first +
+                Ansi16Color.YELLOW.foreground() +
+                message.substring(1) +
+                Ansi16Color.RESET.foreground();
         } else {
             output = message;
         }

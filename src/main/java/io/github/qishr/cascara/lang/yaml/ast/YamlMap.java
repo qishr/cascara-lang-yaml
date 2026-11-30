@@ -212,31 +212,6 @@ public class YamlMap
     // Convenience Methods
     //
 
-    // /// {@inheritDoc}
-    // @Override
-    // @Nullable
-    // public YamlNode get(String key) {
-    //     if (key == null) return null;
-
-    //     for (Map.Entry<YamlNode,YamlMapEntry> entry : entriesByKey.entrySet()) {
-    //         YamlMapEntry entryNode = entry.getValue();
-
-    //         YamlNode kNode = entryNode.getKey();
-    //         String entryKey = null;
-    //         if (kNode instanceof YamlScalar scalar) {
-    //             entryKey = scalar.asString();
-    //         } else {
-    //             entryKey = kNode.toString();
-    //         }
-
-    //         if (key.equals(entryKey)) {
-    //             YamlNode val = entryNode.getValue();
-    //             return (val instanceof YamlAnchor a) ? a.getInnerNode() : val;
-    //         }
-    //     }
-    //     return null;
-    // }
-
     /// {@inheritDoc}
     @Override
     @Nullable

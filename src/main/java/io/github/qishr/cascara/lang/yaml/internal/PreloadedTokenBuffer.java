@@ -39,10 +39,11 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.qishr.cascara.common.color.Ansi16Color;
 import io.github.qishr.cascara.common.diagnostic.Diagnostic.Level;
 import io.github.qishr.cascara.common.diagnostic.report.NoOpReporter;
 import io.github.qishr.cascara.common.diagnostic.report.Reporter;
-import io.github.qishr.cascara.common.util.StringUtils;
+import io.github.qishr.cascara.common.text.StringUtils;
 import io.github.qishr.cascara.lang.yaml.processor.YamlTokenizer;
 import io.github.qishr.cascara.lang.yaml.token.YamlToken;
 import io.github.qishr.cascara.lang.yaml.token.YamlTokenType;
@@ -267,7 +268,9 @@ public class PreloadedTokenBuffer implements TokenBuffer {
         String output;
 
         if (first == '>' || first == '<') {
-            output = first + ANSI_YELLOW + message.substring(1) + ANSI_RESET;
+            output = first +
+                Ansi16Color.YELLOW.foreground() + message.substring(1) +
+                Ansi16Color.RESET.foreground();
         } else {
             output = message;
         }
@@ -280,11 +283,6 @@ public class PreloadedTokenBuffer implements TokenBuffer {
             output,
             upcomingTokens());
     }
-
-    private static final String ANSI_RESET = "\u001B[0m";
-    private static final String ANSI_BLUE = "\u001B[34m";
-    private static final String ANSI_YELLOW = "\u001B[33m";
-    private static final String ANSI_WHITE = "\u001B[37m";
 
     // Get next 4 tokens as a string.
     public String upcomingTokens() {
@@ -299,9 +297,9 @@ public class PreloadedTokenBuffer implements TokenBuffer {
                 sb.append(", ");
             }
             YamlToken token = tokenBuffer.get(current + i);
-            sb.append(ANSI_BLUE);
+            sb.append(Ansi16Color.BLUE.foreground());
             sb.append(token.getType());
-            sb.append(ANSI_RESET);
+            sb.append(Ansi16Color.RESET.foreground());
             if (token.getType() == YamlTokenType.SCALAR ||
                 token.getType() == YamlTokenType.ANCHOR ||
                 token.getType() == YamlTokenType.ALIAS ||
@@ -310,14 +308,14 @@ public class PreloadedTokenBuffer implements TokenBuffer {
             ){
                 String lexeme = StringUtils.debugString(token.getContent());
                 sb.append("(");
-                sb.append(ANSI_WHITE);
+                sb.append(Ansi16Color.WHITE.foreground());
                 if (lexeme.length() <= MAX_DEBUG_STRING_LENGTH) {
                     sb.append(lexeme);
                 } else {
                     sb.append(lexeme.substring(0, MAX_DEBUG_STRING_LENGTH - 1));
                     sb.append(StringUtils.ELLIPSIS);
                 }
-                sb.append(ANSI_RESET);
+                sb.append(Ansi16Color.RESET.foreground());
                 sb.append(")");
             }
         }
