@@ -4,15 +4,12 @@ plugins {
     id "io.github.qishr.cascara.publish" version "0.1.1"
 }
 
-
 java { modularity.inferModulePath = true }
-
 
 repositories {
 	mavenLocal()
 	mavenCentral()
 }
-
 
 dependencies {
     implementation(platform("io.github.qishr:cascara-meta-bom:$cascara_version"))
@@ -31,11 +28,15 @@ dependencies {
     implementation "io.github.qishr:cascara-common"
 }
 
+tasks.register('buildModule') {
+    group = 'build'
+    description = 'Builds the module'
+    dependsOn(tasks.named('build'))
+}
 
 tasks.withType(Javadoc).configureEach {
     options.addStringOption('Xdoclint:-missing', '-quiet')
 }
-
 
 tasks.withType(Test).configureEach {
     // This is for benchmarking.
@@ -44,7 +45,6 @@ tasks.withType(Test).configureEach {
     // forkEvery = 1
     // jvmArgs '-XX:StartFlightRecording=duration=20s,filename=yaml_profile.jfr'
 }
-
 
 test {
     useJUnitPlatform()
